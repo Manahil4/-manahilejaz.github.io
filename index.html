@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manahil Ejaz — Engineer & AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080c10;
+  --surface:#0e1318;
+  --surface2:#141b22;
+  --border:#1e2d3d;
+  --accent:#38c9a0;
+  --accent2:#2a9d8f;
+  --text:#e2eaf2;
+  --muted:#6b8399;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 4rem;
+  background:rgba(8,12,16,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--mono);font-size:0.9rem;color:var(--accent);letter-spacing:0.05em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  font-size:0.85rem;font-family:var(--mono);color:var(--muted);
+  text-decoration:none;letter-spacing:0.05em;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:8rem 4rem 4rem;
+  position:relative;z-index:1;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+  max-width:1200px;width:100%;margin:0 auto;align-items:center;
+}
+.hero-tag{
+  display:inline-block;margin-bottom:1.5rem;
+  font-family:var(--mono);font-size:0.75rem;
+  color:var(--accent);letter-spacing:0.15em;
+  border:1px solid var(--accent);padding:0.3rem 0.8rem;border-radius:2px;
+}
+.hero h1{
+  font-size:clamp(2.8rem,5vw,4.5rem);font-weight:600;line-height:1.05;
+  letter-spacing:-0.02em;margin-bottom:1.2rem;
+}
+.hero h1 span{color:var(--accent)}
+.hero p{
+  font-size:1.1rem;color:var(--muted);max-width:480px;
+  line-height:1.75;margin-bottom:2rem;
+}
+.hero-links{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:var(--mono);font-size:0.8rem;letter-spacing:0.05em;
+  padding:0.7rem 1.4rem;border-radius:3px;text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-primary{
+  background:var(--accent);color:#080c10;font-weight:500;
+}
+.btn-primary:hover{background:#4dddb5}
+.btn-outline{
+  border:1px solid var(--border);color:var(--muted);
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.hero-visual{
+  display:flex;justify-content:center;align-items:center;
+}
+.terminal-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;width:100%;max-width:420px;overflow:hidden;
+  box-shadow:0 0 80px rgba(56,201,160,0.06);
+}
+.terminal-bar{
+  background:var(--surface2);padding:0.7rem 1rem;
+  display:flex;align-items:center;gap:0.5rem;
+  border-bottom:1px solid var(--border);
+}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot:nth-child(1){background:#ff5f57}
+.dot:nth-child(2){background:#febc2e}
+.dot:nth-child(3){background:#28c840}
+.terminal-body{padding:1.5rem;font-family:var(--mono);font-size:0.78rem;line-height:2}
+.t-prompt{color:var(--accent)}
+.t-cmd{color:var(--text)}
+.t-out{color:var(--muted)}
+.t-key{color:#7ecfff}
+.t-val{color:#c3a6ff}
+.cursor{
+  display:inline-block;width:8px;height:14px;
+  background:var(--accent);vertical-align:middle;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+/* SECTIONS */
+section{padding:5rem 4rem;position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.section-tag{
+  font-family:var(--mono);font-size:0.7rem;letter-spacing:0.2em;
+  color:var(--accent);margin-bottom:0.5rem;text-transform:uppercase;
+}
+.section-title{
+  font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;
+  letter-spacing:-0.02em;margin-bottom:2.5rem;
+}
+.divider{
+  height:1px;background:var(--border);margin:0;
+  position:relative;z-index:1;
+}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.skill-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:1.5rem;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.skill-card:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.skill-card h4{
+  font-family:var(--mono);font-size:0.75rem;color:var(--accent);
+  letter-spacing:0.1em;margin-bottom:1rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{
+  font-size:0.72rem;padding:0.25rem 0.6rem;border-radius:3px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted);font-family:var(--mono);
+}
+
+/* EXPERIENCE */
+.exp-timeline{display:flex;flex-direction:column;gap:0}
+.exp-item{
+  display:grid;grid-template-columns:180px 1fr;
+  gap:2rem;padding:2rem 0;
+  border-bottom:1px solid var(--border);
+}
+.exp-item:last-child{border-bottom:none}
+.exp-date{font-family:var(--mono);font-size:0.75rem;color:var(--muted);padding-top:0.2rem}
+.exp-content h3{font-size:1.1rem;font-weight:600;margin-bottom:0.2rem}
+.exp-content .company{
+  font-family:var(--mono);font-size:0.8rem;color:var(--accent);
+  margin-bottom:0.8rem;
+}
+.exp-content p,.exp-content li{font-size:0.9rem;color:var(--muted);line-height:1.7}
+.exp-content ul{padding-left:1rem}
+.exp-content li{margin-bottom:0.3rem}
+
+/* PROJECTS */
+.filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-btn{
+  font-family:var(--mono);font-size:0.72rem;letter-spacing:0.08em;
+  padding:0.4rem 0.9rem;border-radius:3px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);cursor:pointer;transition:all 0.2s;
+}
+.filter-btn.active,.filter-btn:hover{
+  border-color:var(--accent);color:var(--accent);background:rgba(56,201,160,0.06);
+}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.project-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:1.5rem;
+  display:flex;flex-direction:column;gap:0.8rem;
+  transition:border-color 0.2s,transform 0.2s;
+  cursor:default;
+}
+.project-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
+.project-card.hidden{display:none}
+.project-cat{
+  font-family:var(--mono);font-size:0.65rem;letter-spacing:0.12em;
+  color:var(--accent);
+}
+.project-card h3{font-size:1rem;font-weight:600;line-height:1.3}
+.project-card p{font-size:0.85rem;color:var(--muted);line-height:1.6;flex:1}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:auto}
+.project-badge{
+  font-size:0.65rem;padding:0.2rem 0.55rem;border-radius:3px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted);font-family:var(--mono);
+}
+.progress-badge{
+  display:inline-block;font-size:0.65rem;padding:0.15rem 0.5rem;
+  border-radius:3px;background:rgba(254,188,46,0.1);
+  border:1px solid rgba(254,188,46,0.3);color:#febc2e;
+  font-family:var(--mono);vertical-align:middle;margin-left:0.4rem;
+}
+
+/* EDUCATION */
+.edu-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:2rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;
+  margin-bottom:1.5rem;
+}
+.edu-card h3{font-size:1.2rem;font-weight:600;margin-bottom:0.3rem}
+.edu-card .school{font-family:var(--mono);font-size:0.8rem;color:var(--accent);margin-bottom:0.5rem}
+.edu-card p{font-size:0.85rem;color:var(--muted)}
+.cgpa{
+  font-family:var(--mono);font-size:2rem;font-weight:500;
+  color:var(--accent);text-align:right;
+}
+.cgpa span{display:block;font-size:0.7rem;color:var(--muted);text-align:right}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:600px}
+.contact-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:1.2rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;
+  text-decoration:none;transition:border-color 0.2s;
+}
+.contact-item:hover{border-color:var(--accent)}
+.contact-icon{font-size:1.2rem;color:var(--accent)}
+.contact-item .label{font-size:0.7rem;font-family:var(--mono);color:var(--muted);display:block;margin-bottom:0.2rem}
+.contact-item .value{font-size:0.85rem;color:var(--text)}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:2rem;
+  font-family:var(--mono);font-size:0.72rem;color:var(--muted);
+  border-top:1px solid var(--border);position:relative;z-index:1;
+}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* GRID LINES BG */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(56,201,160,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,201,160,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{padding:6rem 1.5rem 3rem}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  section{padding:3rem 1.5rem}
+  .exp-item{grid-template-columns:1fr;gap:0.5rem}
+  .contact-grid{grid-template-columns:1fr}
+  .edu-card{grid-template-columns:1fr}
+  .cgpa{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ME_portfolio.sh</div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#experience">experience</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div class="fade-in">
+      <div class="hero-tag">// available for internship</div>
+      <h1>Manahil<br/><span>Ejaz</span></h1>
+      <p>Final-year Computer Systems Engineer at NEDUET, building at the intersection of AI, computer vision, and hardware design. CGPA 3.72 — Karachi, Pakistan.</p>
+      <div class="hero-links">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="mailto:manahilejaz16@gmail.com" class="btn btn-outline">Get in Touch</a>
+        <a href="https://github.com" class="btn btn-outline" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-in">
+      <div class="terminal-card">
+        <div class="terminal-bar">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <span style="font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-left:0.5rem">profile.json</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">$ </span><span class="t-cmd">cat profile.json</span></div>
+          <div style="margin-top:0.5rem">{</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-val">"Manahil Ejaz"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"AI &amp; CSE Engineer"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"university"</span>: <span class="t-val">"NEDUET"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"cgpa"</span>: <span class="t-val">3.719</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">"Computer Vision"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">"Machine Learning"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">"IC Design &amp; RTL"</span></div>
+          <div>&nbsp;&nbsp;],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-val">"open_to_internships"</span></div>
+          <div>} <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="about" class="fade-in">
+  <p class="section-tag">// 01 — education</p>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-card">
+    <div>
+      <h3>Bachelor's in Computer &amp; Information Systems Engineering</h3>
+      <div class="school">NED University of Engineering &amp; Technology — Karachi, Pakistan</div>
+      <p>Final Year, 8th Semester (In Progress) · 2022–2026</p>
+      <p style="margin-top:0.8rem"><strong style="color:var(--text)">Final Year Project:</strong> In-Line Tablet Quality Control using Computer Vision — an AI-powered inspection system for pharmaceutical tablets enabling 100% quality control coverage by detecting surface defects in-line, replacing conventional destructive testing methods.</p>
+      <p style="margin-top:0.6rem;font-size:0.8rem"><strong style="color:var(--text)">Relevant Coursework:</strong> AI/ML & CV, DSA, OOP, OS, Computer Architecture, Digital Logic Design, Systems Programming (C), Microprocessor-Based Systems</p>
+    </div>
+    <div>
+      <div class="cgpa">3.719<span>CGPA (Till Sem 6)</span></div>
+    </div>
+  </div>
+  <div class="edu-card" style="margin-top:1rem">
+    <div>
+      <h3>IC Design Summer School</h3>
+      <div class="school">DreamBig Semiconductors — July–September 2025</div>
+      <p>RTL design of digital systems using SystemVerilog and UVM; SoC and NoC architectures, verification methodologies, and digital design fundamentals.</p>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <p class="section-tag">// 02 — experience</p>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-date">Oct 2025 — Present</div>
+      <div class="exp-content">
+        <h3>IC Design Intern</h3>
+        <div class="company">Xcelerium</div>
+        <ul>
+          <li>Developing a custom Eclipse plugin to decode and visualize RISC-V E-Trace and System Trace data</li>
+          <li>RTL design using Verilog/SystemVerilog; directed, self-checking &amp; assertion-based testbenches</li>
+          <li>Functional coverage, basic SoC architectures, C/C++, SystemC, and RISC-V toolchain integration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">2024</div>
+      <div class="exp-content">
+        <h3>Research Intern — Autonomous Vehicles Team</h3>
+        <div class="company">NCAI — NEDUET Smart City Lab</div>
+        <ul>
+          <li>Built a real-time parking space detection system with OpenCV for live video processing</li>
+          <li>Supported parking space detection and keypoint estimation project via dataset analysis and annotation quality improvement</li>
+          <li>Conducted EDA on parking space datasets to identify annotation inconsistencies and improve training data quality</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Feb 2025 — Present</div>
+      <div class="exp-content">
+        <h3>Head of Team — Coding &amp; Innovation</h3>
+        <div class="company">CIS Community, NEDUET</div>
+        <ul>
+          <li>Led coding programs and hackathons across different departments</li>
+          <li>Mentored students in debugging and problem-solving</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+  <p class="section-tag">// 03 — projects</p>
+  <h2 class="section-title">Selected Projects</h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProjects('ai', this)">AI / ML / CV</button>
+    <button class="filter-btn" onclick="filterProjects('ic', this)">IC Design</button>
+    <button class="filter-btn" onclick="filterProjects('web', this)">Web / IoT</button>
+    <button class="filter-btn" onclick="filterProjects('systems', this)">Systems</button>
+  </div>
+
+  <div class="projects-grid" id="projects-grid">
+
+    <!-- AI/ML -->
+    <div class="project-card" data-cat="ai">
+      <div class="project-cat">// AI · COMPUTER VISION · FINAL YEAR PROJECT</div>
+      <h3>In-Line Tablet Quality Control <span class="progress-badge">In Progress</span></h3>
+      <p>AI-powered inspection system for pharmaceutical tablets using computer vision. Enables 100% quality control coverage by detecting surface defects in-line, replacing conventional destructive testing.</p>
+      <div class="project-tags">
+        <span class="project-badge">Computer Vision</span>
+        <span class="project-badge">Python</span>
+        <span class="project-badge">Deep Learning</span>
+        <span class="project-badge">Defect Detection</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="project-cat">// ML · CLASSIFICATION</div>
+      <h3>Binary Classification on CIFAR-10</h3>
+      <p>Built CIFAR-10 classification comparing KNN, Logistic Regression and ANN. Applied train-test split, K-Fold cross-validation, and PCA for performance optimization.</p>
+      <div class="project-tags">
+        <span class="project-badge">Python</span>
+        <span class="project-badge">Scikit-learn</span>
+        <span class="project-badge">PCA</span>
+        <span class="project-badge">KFold CV</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="project-cat">// ML · GENETIC ALGORITHM · STREAMLIT</div>
+      <h3>Genetic Algorithm on MNIST Digit Recognition</h3>
+      <p>Built an ANN for MNIST classification with TensorFlow/Keras; applied Genetic Algorithm for hyperparameter tuning (neurons, learning rate) with a live Streamlit web app for results visualization.</p>
+      <div class="project-tags">
+        <span class="project-badge">TensorFlow</span>
+        <span class="project-badge">Keras</span>
+        <span class="project-badge">Genetic Algorithm</span>
+        <span class="project-badge">Streamlit</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="project-cat">// COMPUTER VISION · YOLO</div>
+      <h3>YOLOPose Keypoint Optimization</h3>
+      <p>Enhanced pose detection accuracy by filtering noisy keypoints and refining polygon selections for improved real-world performance.</p>
+      <div class="project-tags">
+        <span class="project-badge">YOLO</span>
+        <span class="project-badge">Pose Estimation</span>
+        <span class="project-badge">OpenCV</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai">
+      <div class="project-cat">// COMPUTER VISION · REAL-TIME</div>
+      <h3>Parking Space Detection System</h3>
+      <p>Real-time parking slot detection system using OpenCV, processing live video feeds for autonomous vehicle research at NCAI Smart City Lab.</p>
+      <div class="project-tags">
+        <span class="project-badge">OpenCV</span>
+        <span class="project-badge">Python</span>
+        <span class="project-badge">Real-Time</span>
+        <span class="project-badge">EDA</span>
+      </div>
+    </div>
+
+    <!-- IC Design -->
+    <div class="project-card" data-cat="ic">
+      <div class="project-cat">// RTL · SYSTEMVERILOG · VERIFICATION</div>
+      <h3>IC Design &amp; Verification Suite</h3>
+      <p>Designed and verified multiple RTL modules: 32-bit adder, barrel shifter, FSMs (UART, I²C, sequence detector), synchronous FIFO, array/tree multipliers, and a 16-bit ALU. Testbenches include directed, randomized, assertion-based and layered verification with functional coverage.</p>
+      <div class="project-tags">
+        <span class="project-badge">SystemVerilog</span>
+        <span class="project-badge">UVM</span>
+        <span class="project-badge">RTL</span>
+        <span class="project-badge">RISC-V</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ic">
+      <div class="project-cat">// AXI · PACKET PARSING · IN PROGRESS</div>
+      <h3>AXI-Stream Packet Parser <span class="progress-badge">In Progress</span></h3>
+      <p>4-stage packet parser in SystemVerilog supporting AXI-Stream protocol to extract and transmit Ethernet/IPv4/IPv6 header metadata in real time. Includes C/C++ golden model for RTL verification and UVM-based testbench.</p>
+      <div class="project-tags">
+        <span class="project-badge">SystemVerilog</span>
+        <span class="project-badge">AXI-Stream</span>
+        <span class="project-badge">C++</span>
+        <span class="project-badge">UVM</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ic">
+      <div class="project-cat">// C++ · IMAGE PROCESSING · NO OPENCV</div>
+      <h3>Image Processing Pipeline Simulator</h3>
+      <p>Modular 5-stage image processing pipeline in C++ from scratch without OpenCV. Implements RGB-to-grayscale conversion, 3×3/5×5 blur filtering, and Sobel edge detection using OOP principles.</p>
+      <div class="project-tags">
+        <span class="project-badge">C++</span>
+        <span class="project-badge">OOP</span>
+        <span class="project-badge">Edge Detection</span>
+        <span class="project-badge">Sobel</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ic">
+      <div class="project-cat">// FPGA · EMBEDDED · ARTIX-7</div>
+      <h3>FPGA-Based Parking System (Artix-7)</h3>
+      <p>Parking management system on Nexys Artix-7 board using LEDs to indicate slot availability and a seven-segment display to show OPEN/FULL status.</p>
+      <div class="project-tags">
+        <span class="project-badge">FPGA</span>
+        <span class="project-badge">Vivado</span>
+        <span class="project-badge">Verilog</span>
+        <span class="project-badge">Artix-7</span>
+      </div>
+    </div>
+
+    <!-- Web / IoT -->
+    <div class="project-card" data-cat="web">
+      <div class="project-cat">// DJANGO · WEB DEV · FULL STACK</div>
+      <h3>Portfolio &amp; E-Commerce Platform</h3>
+      <p>Web app inspired by Dribbble where designers create profiles, showcase portfolios, and sell work. Implemented authentication, item listings, orders, and portfolio views using Django &amp; Tailwind CSS.</p>
+      <div class="project-tags">
+        <span class="project-badge">Django</span>
+        <span class="project-badge">Tailwind CSS</span>
+        <span class="project-badge">Python</span>
+        <span class="project-badge">CMS</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="web">
+      <div class="project-cat">// ESP32 · IOT · CLOUD</div>
+      <h3>IoT Air Quality Monitoring System</h3>
+      <p>ESP32-based system collecting environmental data and transmitting via WiFi (TCP/IP) to Firebase. Includes real-time dashboard (HTML/CSS/JS), OTA updates, and full IoT pipeline: device → network → backend → dashboard.</p>
+      <div class="project-tags">
+        <span class="project-badge">ESP32</span>
+        <span class="project-badge">Firebase</span>
+        <span class="project-badge">TCP/IP</span>
+        <span class="project-badge">REST API</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="web">
+      <div class="project-cat">// ARDUINO · EMBEDDED · SENSORS</div>
+      <h3>Automatic Barrier Gate System</h3>
+      <p>Vehicle-detection-based gate system using Arduino Uno, HC-SR04 ultrasonic sensor, and SG90 servo motor for automated barrier control.</p>
+      <div class="project-tags">
+        <span class="project-badge">Arduino</span>
+        <span class="project-badge">Ultrasonic</span>
+        <span class="project-badge">Servo</span>
+        <span class="project-badge">Embedded C</span>
+      </div>
+    </div>
+
+    <!-- Systems -->
+    <div class="project-card" data-cat="systems">
+      <div class="project-cat">// COMPUTER ARCHITECTURE</div>
+      <h3>7-Stage Pipeline Processor</h3>
+      <p>Designed a pipeline processor with hazard detection and data forwarding to minimize execution stalls. Full pipeline implementation covering all major stages.</p>
+      <div class="project-tags">
+        <span class="project-badge">Verilog</span>
+        <span class="project-badge">MIPS</span>
+        <span class="project-badge">Hazard Detection</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="systems">
+      <div class="project-cat">// OS · C · MEMORY</div>
+      <h3>Memory Management Module in OS</h3>
+      <p>Designed a memory allocation module using paging algorithms, simulating basic memory management in operating systems. Also includes producer-consumer synchronization modules.</p>
+      <div class="project-tags">
+        <span class="project-badge">C</span>
+        <span class="project-badge">Paging</span>
+        <span class="project-badge">Synchronization</span>
+        <span class="project-badge">OS</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="systems">
+      <div class="project-cat">// LINUX · C · SYSTEMS PROGRAMMING</div>
+      <h3>Environmental Monitoring System</h3>
+      <p>Real-time environmental parameter tracker built in Linux with system-level C programming, applying process management and I/O concepts.</p>
+      <div class="project-tags">
+        <span class="project-badge">Linux</span>
+        <span class="project-badge">C</span>
+        <span class="project-badge">Systems Programming</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="fade-in">
+  <p class="section-tag">// 04 — skills</p>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>AI / ML / CV</h4>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Keras</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">OpenCV</span>
+        <span class="tag">YOLO</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Pandas</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>IC Design &amp; RTL</h4>
+      <div class="skill-tags">
+        <span class="tag">SystemVerilog</span>
+        <span class="tag">Verilog</span>
+        <span class="tag">UVM</span>
+        <span class="tag">RTL Design</span>
+        <span class="tag">VLSI</span>
+        <span class="tag">Vivado</span>
+        <span class="tag">Quartus Prime</span>
+        <span class="tag">RISC-V</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Languages</h4>
+      <div class="skill-tags">
+        <span class="tag">C</span>
+        <span class="tag">C++</span>
+        <span class="tag">Python</span>
+        <span class="tag">SystemVerilog</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">SystemC</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Embedded &amp; IoT</h4>
+      <div class="skill-tags">
+        <span class="tag">ESP32</span>
+        <span class="tag">Arduino</span>
+        <span class="tag">AVR (ATmega162)</span>
+        <span class="tag">FPGA</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">OTA Updates</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Protocols &amp; Networking</h4>
+      <div class="skill-tags">
+        <span class="tag">TCP/IP</span>
+        <span class="tag">AXI-Stream</span>
+        <span class="tag">UART</span>
+        <span class="tag">I²C</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Socket Programming</span>
+        <span class="tag">HTTP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Web &amp; Tools</h4>
+      <div class="skill-tags">
+        <span class="tag">Django</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">HTML/CSS/JS</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <p class="section-tag">// 05 — contact</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <p style="color:var(--muted);margin-bottom:2rem;max-width:480px">Currently looking for AI/ML and Computer Systems Engineering internships. Feel free to reach out!</p>
+  <div class="contact-grid">
+    <a href="mailto:manahilejaz16@gmail.com" class="contact-item">
+      <span class="contact-icon">✉</span>
+      <div>
+        <span class="label">email</span>
+        <span class="value">manahilejaz16@gmail.com</span>
+      </div>
+    </a>
+    <a href="tel:+923182751687" class="contact-item">
+      <span class="contact-icon">☎</span>
+      <div>
+        <span class="label">phone</span>
+        <span class="value">0318 2751687</span>
+      </div>
+    </a>
+    <a href="https://github.com" class="contact-item" target="_blank" rel="noopener">
+      <span class="contact-icon">⌥</span>
+      <div>
+        <span class="label">github</span>
+        <span class="value">github.com/manahilejaz</span>
+      </div>
+    </a>
+    <a href="https://linkedin.com" class="contact-item" target="_blank" rel="noopener">
+      <span class="contact-icon">⬡</span>
+      <div>
+        <span class="label">linkedin</span>
+        <span class="value">linkedin.com/in/manahilejaz</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Built with HTML &amp; CSS · Manahil Ejaz · Karachi, Pakistan · 2025</p>
+</footer>
+
+<script>
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
